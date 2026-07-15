@@ -214,7 +214,7 @@ async function startInit() {
 
     // 5. 订阅字幕 SSE
     eventSource?.close()
-    eventSource = new EventSource(`/session/transcript-stream?session_id=${session_id}`)
+    eventSource = new EventSource(`${import.meta.env.VITE_API_URL}/session/transcript-stream?session_id=${session_id}`)
     eventSource.onmessage = (e) => {
       try {
         const msg = JSON.parse(e.data)
